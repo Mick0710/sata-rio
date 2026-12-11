@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SATA-Río | Sistema de Alerta Temprana de Inundaciones</title>
+  <meta name="description" content="Monitoreo en tiempo real del nivel del agua y la precipitación para predecir inundaciones." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body class="risk-0">
+
+  <div class="bg-orbs" aria-hidden="true"><span></span><span></span><span></span></div>
+
+  <!-- NAV -->
+  <header class="nav">
+    <a href="#inicio" class="brand">
+      <svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M12 2C12 2 5 10 5 15a7 7 0 0 0 14 0c0-5-7-13-7-13z"/></svg>
+      <span>SATA<b>-Río</b></span>
+    </a>
+    <nav>
+      <a href="#inicio">Inicio</a>
+      <a href="#monitoreo">Monitoreo</a>
+      <a href="#acciones">Acciones</a>
+    </nav>
+    <div class="live-chip" id="liveChip"><i></i><span id="liveText">Conectando…</span></div>
+  </header>
+
+  <!-- HERO -->
+  <section class="hero" id="inicio">
+    <div class="hero-text reveal">
+      <span class="tag">🌊 Proyecto de gestión de riesgo hídrico</span>
+      <h1>Bienvenido a <span class="grad">SATA-Río</span></h1>
+      <p class="lead">
+        Un sensor anclado en un punto estratégico del río envía datos de
+        <strong>nivel del agua</strong> y <strong>precipitación</strong>.
+        Nosotros los procesamos al instante para anticipar inundaciones y
+        decirte exactamente <strong>qué hacer</strong>.
+      </p>
+
+      <div class="hero-stats">
+        <div class="stat"><b id="heroNivel" data-count>0.00</b><small>m · nivel actual</small></div>
+        <div class="stat"><b id="heroPrec" data-count>0.0</b><small>mm/h · lluvia</small></div>
+        <div class="stat"><b id="heroRiesgo">Normal</b><small>estado actual</small></div>
+      </div>
+
+      <div class="hero-cta">
+        <a href="#monitoreo" class="btn primary">Ver monitoreo en vivo ↓</a>
+        <a href="#acciones" class="btn ghost">¿Qué debo hacer?</a>
+      </div>
+    </div>
+
+    <!-- MASCOTA -->
+    <div class="mascot-wrap reveal">
+      <div class="bubble" id="bubble">¡Hola! Soy <b>Gotín</b>, el vigía del río. Tócame 👆</div>
+      <svg id="mascot" class="mascot r0" viewBox="0 0 200 240" role="img" aria-label="Gotín, la mascota de SATA-Río">
+        <defs>
+          <linearGradient id="gBody" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#7ee3ff"/><stop offset="1" stop-color="#2f7bff"/>
+          </linearGradient>
+          <radialGradient id="gBulb"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="var(--risk)"/></radialGradient>
+        </defs>
+
+        <ellipse class="shadow" cx="100" cy="228" rx="46" ry="7" fill="rgba(0,0,0,.3)"/>
+
+        <g class="float">
+          <!-- antena sensor -->
+          <line x1="100" y1="22" x2="100" y2="6" stroke="#cfe3ff" stroke-width="4" stroke-linecap="round"/>
+          <circle class="bulb" cx="100" cy="6" r="7" fill="url(#gBulb)"/>
+          <g class="waves" fill="none" stroke="var(--risk)" stroke-width="2" stroke-linecap="round">
+            <path d="M84 6a16 16 0 0 1 0 0" /><path class="w1" d="M118 -2a14 14 0 0 1 0 16"/><path class="w2" d="M124 -6a20 20 0 0 1 0 24"/>
+          </g>
+
+          <!-- cuerpo -->
+          <path d="M100 22C100 22 36 96 36 150a64 64 0 0 0 128 0C164 96 100 22 100 22z" fill="url(#gBody)"/>
+          <path d="M62 120c-6 14-6 30 2 44" stroke="rgba(255,255,255,.55)" stroke-width="7" stroke-linecap="round" fill="none"/>
+
+          <!-- chaleco -->
+          <path d="M44 172c14 12 38 18 56 18s42-6 56-18l-6 22c-12 10-34 16-50 16s-38-6-50-16z" fill="#ff9f1c"/>
+          <path d="M100 190v20" stroke="#fff" stroke-width="4"/>
+          <rect x="62" y="193" width="22" height="5" rx="2.5" fill="#fff" opacity=".85"/>
+          <rect x="116" y="193" width="22" height="5" rx="2.5" fill="#fff" opacity=".85"/>
+
+          <!-- cejas -->
+          <g class="brows" stroke="#0b2a55" stroke-width="4" stroke-linecap="round">
+            <line class="bl" x1="64" y1="108" x2="86" y2="108"/>
+            <line class="br" x1="114" y1="108" x2="136" y2="108"/>
+          </g>
+
+          <!-- ojos -->
+          <g class="eyes">
+            <circle cx="76" cy="130" r="15" fill="#fff"/>
+            <circle cx="124" cy="130" r="15" fill="#fff"/>
+            <circle class="pupil" cx="76" cy="132" r="7" fill="#0b2a55"/>
+            <circle class="pupil" cx="124" cy="132" r="7" fill="#0b2a55"/>
+            <circle cx="73" cy="128" r="2.4" fill="#fff"/><circle cx="121" cy="128" r="2.4" fill="#fff"/>
+          </g>
+
+          <!-- bocas -->
+          <path class="m m0" d="M82 158q18 18 36 0" stroke="#0b2a55" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+          <path class="m m1" d="M86 164h28" stroke="#0b2a55" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+          <path class="m m2" d="M84 168q16-14 32 0" stroke="#0b2a55" stroke-width="4.5" fill="none" stroke-linecap="round"/>
+          <ellipse class="m m3" cx="100" cy="166" rx="9" ry="12" fill="#0b2a55"/>
+
+          <!-- mejillas y sudor -->
+          <circle class="cheek" cx="52" cy="152" r="7" fill="#ff8fb1" opacity=".55"/>
+          <circle class="cheek" cx="148" cy="152" r="7" fill="#ff8fb1" opacity=".55"/>
+          <path class="sweat" d="M150 100c6 8 8 13 0 17-8-4-6-9 0-17z" fill="#d6f4ff"/>
+        </g>
+      </svg>
+      <div class="mascot-name">Gotín · vigía del río</div>
+    </div>
+
+    <a href="#monitoreo" class="scroll-hint" aria-label="Bajar">⌄</a>
+  </section>
+
+  <!-- MONITOREO -->
+  <section class="section" id="monitoreo">
+    <div class="section-head reveal">
+      <span class="tag">Panel de telemetría</span>
+      <h2>Monitoreo <span class="grad">en tiempo real</span></h2>
+      <p>Los datos llegan automáticamente desde el sensor del río. La página los valida, los guarda en el historial y calcula el riesgo.</p>
+    </div>
+
+    <div class="monitor">
+
+      <!-- columna izquierda -->
+      <aside class="side">
+        <div class="card sensor reveal">
+          <div class="sensor-top">
+            <div class="radar"><span></span><span></span><i></i></div>
+            <div>
+              <h3>Sensor RÍO-01</h3>
+              <small id="sensorMeta">Punto estratégico · aguas arriba</small>
+            </div>
+          </div>
+          <ul class="kv">
+            <li><span>Estado</span><b id="sensorEstado" class="ok">En línea</b></li>
+            <li><span>Último dato</span><b id="ultimoDato">—</b></li>
+            <li><span>Lecturas</span><b id="totalLecturas">0</b></li>
+            <li><span>Última trama</span><code id="trama">—</code></li>
+          </ul>
+        </div>
+
+        <div class="card risk reveal">
+          <h3>Nivel de riesgo actual</h3>
+          <div class="ring" id="ring" style="--p:0">
+            <div class="ring-in">
+              <b id="probNum">0%</b>
+              <small>prob. de inundación</small>
+            </div>
+          </div>
+          <div class="risk-name" id="riskName">Normal</div>
+          <div class="steps" id="riskSteps">
+            <span class="s0">Normal</span><span class="s1">Vigilancia</span><span class="s2">Alerta</span><span class="s3">Crítica</span>
+          </div>
+          <p class="risk-msg" id="riskMsg">Condiciones estables.</p>
+        </div>
+
+        <div class="mini-grid">
+          <div class="card mini reveal"><small>Nivel del agua</small><b id="kNivel">0.00 m</b><em id="tNivel">—</em></div>
+          <div class="card mini reveal"><small>Precipitación</small><b id="kPrec">0.0 mm/h</b><em id="tPrec">—</em></div>
+        </div>
+      </aside>
+
+      <!-- gráfico -->
+      <div class="card chart-card reveal">
+        <div class="chart-head">
+          <div>
+            <h3>Historial de datos</h3>
+            <small>Pasa el cursor (o el dedo) sobre el gráfico para explorar. Si no lo tocas, la barra recorre el historial sola.</small>
+          </div>
+          <div class="legend">
+            <button class="lg on" data-serie="nivel"><i style="background:var(--c-nivel)"></i>Nivel (m)</button>
+            <button class="lg on" data-serie="prec"><i style="background:var(--c-prec)"></i>Lluvia (mm/h)</button>
+          </div>
+        </div>
+
+        <div class="readout">
+          <div><small>Fecha del dato</small><b id="roFecha">—</b></div>
+          <div><small>Nivel</small><b id="roNivel" style="color:var(--c-nivel)">—</b></div>
+          <div><small>Precipitación</small><b id="roPrec" style="color:var(--c-prec)">—</b></div>
+          <div><small>Riesgo</small><b id="roRiesgo">—</b></div>
+        </div>
+
+        <div class="canvas-box"><canvas id="chart"></canvas></div>
+        <div class="chart-foot"><span id="histInfo">0 puntos</span><span>● Barra: <b id="modoBarra">automática</b></span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACCIONES -->
+  <section class="section" id="acciones">
+    <div class="section-head reveal">
+      <span class="tag">Protocolo de respuesta</span>
+      <h2>¿Qué debo <span class="grad">hacer?</span></h2>
+      <p>La tarjeta de tu nivel actual se activa sola. Puedes tocar cualquiera para ver sus recomendaciones y marcar tus avances.</p>
+    </div>
+    <div class="actions" id="actions"></div>
+  </section>
+
+  <footer class="footer">
+    <div>
+      <b>SATA-Río</b> · Sistema de Alerta Temprana de Inundaciones
+      <small>Proyecto universitario · Datos procesados en tiempo real desde sensor hidrológico</small>
+    </div>
+    <div class="ft-right">Gotín te cuida 💧</div>
+  </footer>
+
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
